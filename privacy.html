@@ -26,13 +26,13 @@
 <h1>Privacy Policy</h1>
 <p class="lede">Your net worth stays with you. There are no analytics and no tracking. Only if you use
 “Together” to share expenses with other people does a small server hold those shared groups.</p>
-<p class="meta">Last updated: 9 November 2026</p>
+<p class="meta">Last updated: 4 December 2026</p>
 
 <p>WorthFlow is a personal capital tracker for iPhone, iPad, Mac and Android. It records what you own
 and what it is worth over time, and lets you split expenses with other people in “Together”.
 This policy explains exactly what the app does with that information.</p>
 
-<h2>What we collect</h2>
+<h2 id="collect">What we collect</h2>
 
 <div class="card">
 <p><strong>Your net worth: nothing.</strong> Accounts, balances, assets, transactions, bank
@@ -47,6 +47,13 @@ see <a href="#together">Shared expenses (“Together”)</a> for exactly what th
 no third-party SDKs. The Android app uses Google’s own components for two things only: Firebase
 Cloud Messaging to deliver “Together” notifications, and Google Sign-In to sign in to “Together”.</p>
 
+<p>The Android app registers with Firebase Cloud Messaging only after you sign in to “Together”.
+Google then issues that installation a random installation identifier and a push token, and
+receives the app version and basic device information Firebase needs to deliver messages. They
+identify the installation, not you, and Google processes them only to deliver notifications.
+When you sign out or delete your “Together” account, the app deletes the token and the
+installation identifier at Firebase. If you never sign in, the app never contacts Firebase.</p>
+
 <h2>Where your data is stored</h2>
 
 <p>Everything you enter — accounts, balances, assets, transactions and history — is stored
@@ -57,6 +64,9 @@ device's own file encryption.</p>
 <strong>your own private iCloud database</strong> so it can appear on your other devices. It is
 held in your personal iCloud account under Apple's terms; the developer of WorthFlow has no
 access to it and cannot read it. Turning the setting off stops syncing.</p>
+
+<p>The <strong>Android</strong> app has no sync. Its data is excluded from Google’s cloud backup of
+the phone, so it stays on that one device unless you export it yourself.</p>
 
 <p>Backup files you create with the export feature are written wherever you choose to save
 them. They are plain files under your control, and the app does not upload them anywhere.</p>
@@ -75,8 +85,9 @@ stores what the members of a group need to see the same thing:</p>
   <li><strong>Your groups:</strong> group names, the members and their display names, and every
       expense, repeat and settlement in them — title, amount, currency, date, who paid and how it is
       split — with a history of who changed what. Members of a group see these; nobody else does.</li>
-  <li><strong>Your devices:</strong> the platform, app version, language and the push notification
-      token of each device you signed in on, so the group can notify you.</li>
+  <li><strong>Your devices:</strong> a random identifier of the app installation, the platform,
+      app version, language and the push notification token of each device you signed in on, so
+      the group can notify you.</li>
   <li><strong>Invite links</strong> you create, until they expire or you reset them.</li>
 </ul>
 
@@ -93,7 +104,7 @@ get a notification with who did it, the title and the amount. Apple (Apple Push 
 service) delivers it to iPhones, iPads and Macs; Google (Firebase Cloud Messaging) delivers it to
 Android phones. You can turn notifications off in your device settings at any time.</p>
 
-<p><strong>“Suggest right after payment” (Monobank, optional).</strong> If you turn this on, the
+<p><strong>“Suggest right after payment” (Monobank, optional; iPhone, iPad and Mac app).</strong> If you turn this on, the
 app registers a secret address of the WorthFlow server with Monobank, using your own Monobank token
 on your phone. When you pay by card, Monobank calls that address; the server does not read or keep
 what the bank sends — it only wakes your phone with an empty notification. The phone then reads the
@@ -108,7 +119,8 @@ data leaves the backups within that time.</p>
 <h2>Network connections the app makes</h2>
 
 <p>The app talks to a small, fixed set of services, and only for the purposes below.
-None of them receive your balances, your holdings, or anything that identifies you.</p>
+None of them receive your balances or your holdings. Apart from the WorthFlow server and Apple or
+Google sign-in, which you use only for “Together”, none of them receive anything that identifies you.</p>
 
 <table>
 <tr><th>Service</th><th>Purpose</th><th>What is sent</th></tr>
@@ -122,6 +134,12 @@ None of them receive your balances, your holdings, or anything that identifies y
   <td>Signing in to “Together”</td>
   <td>Handled by Apple or Google; the app receives a signed token with your identifier and,
       if shared, your name and email</td>
+</tr>
+<tr>
+  <td>Firebase Cloud Messaging (Google)</td>
+  <td>Android only: delivering “Together” notifications, only if you sign in</td>
+  <td>A random installation identifier, the push token, the app version and basic device
+      information; see <a href="#collect">above</a></td>
 </tr>
 <tr>
   <td><code>api.frankfurter.dev</code></td>
@@ -162,7 +180,8 @@ None of them receive your balances, your holdings, or anything that identifies y
 
 <p>All requests use HTTPS. The rate services are contacted regardless of whether you connect a
 bank; the bank, exchange and broker services are contacted only if you set up that connection
-yourself, and the WorthFlow server only if you sign in to “Together”.</p>
+yourself, and the WorthFlow server and Firebase only if you sign in to “Together”. Release builds of the
+Android app do not allow unencrypted connections at all.</p>
 
 <h2>Bank and exchange connections</h2>
 
@@ -177,15 +196,17 @@ enter balances by hand.</p>
   <li>Tokens and API secrets are stored in the <strong>iOS Keychain</strong> with the
       <code>ThisDeviceOnly</code> protection level (on Android, encrypted with a key in the
       <strong>Android Keystore</strong>). They stay on the one device: they are not
-      synced to iCloud Keychain, are not included in device backups, and are never transmitted
-      anywhere except to the service they belong to — including to the WorthFlow server.</li>
-  <li>Removing a connection in the app deletes its stored secret from the Keychain.</li>
+      synced to iCloud Keychain, are not included in device backups or in a transfer to a new
+      phone, and are never transmitted anywhere except to the service they belong to — not even
+      to the WorthFlow server.</li>
+  <li>Removing a connection in the app deletes its stored secret from the device.</li>
 </ul>
 
-<h2>Face ID and Touch ID</h2>
+<h2>Face ID, Touch ID and fingerprint</h2>
 
-<p>If you enable the app lock, authentication is performed by iOS. WorthFlow is told only whether
-authentication succeeded. Your biometric data is never available to the app.</p>
+<p>If you enable the app lock, authentication is performed by the operating system — iOS or
+macOS, or Android’s own biometric prompt with your fingerprint, face or screen lock. WorthFlow is
+told only whether authentication succeeded. Your biometric data is never available to the app.</p>
 
 <h2>Sharing and selling</h2>
 
@@ -197,18 +218,20 @@ authentication succeeded. Your biometric data is never available to the app.</p>
 <p>WorthFlow is a general-audience finance tool and is not directed at children, and “Together”
 is not meant for them.</p>
 
-<h2>Deleting your data</h2>
+<h2 id="delete">Deleting your data</h2>
 
-<p>Deleting the app removes all of its local data from that device. If iCloud Sync was enabled,
+<p>Deleting the app removes all of its local data from that device. Settings → “Delete all local
+data” does the same without removing the app, bank tokens included. If iCloud Sync was enabled,
 the synced copy can be removed in iOS Settings under your Apple Account → iCloud → Manage
 Account Storage. Backup files you exported yourself are deleted like any other file.</p>
 
-<p><strong>“Together”.</strong> “Delete Together account” in the app deletes your account, your
-devices and your sign-in from the server at once. Groups where nobody else has an account are
-deleted whole. In groups with other people, the expenses and debts stay, under your name, so their
-balances still add up. A group administrator can also delete a whole group for everyone. To get a
-copy of what the server holds about you, or to have it deleted without the app, write to the
-address below.</p>
+<p><strong>“Together”.</strong> “Delete Together account” at the bottom of the “Together” tab
+deletes your account, your devices and your sign-in from the server at once. Groups where nobody
+else has an account are deleted whole. In groups with other people, the expenses and debts stay,
+under your name, so their balances still add up. A group administrator can also delete a whole
+group for everyone. Deleting the app alone does not delete the account. To get a copy of what the
+server holds about you, or to have your account deleted without the app, see
+<a href="delete-account.html">Delete your “Together” account</a> or write to the address below.</p>
 
 <h2>Changes to this policy</h2>
 
