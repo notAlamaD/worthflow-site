@@ -24,9 +24,11 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="lede">Your net worth stays with you. There are no analytics and no tracking. Only if you use
-“Together” to share expenses with other people does a small server hold those shared groups.</p>
-<p class="meta">Last updated: 4 December 2026</p>
+<p class="lede">Your net worth stays with you. There are no analytics and no tracking. A small server
+is involved only if you use “Together” to share expenses, and — for premium accounts — if you
+choose to scan a receipt or ask the AI assistant, which send data to an AI provider for that one
+request.</p>
+<p class="meta">Last updated: 17 December 2026</p>
 
 <p>WorthFlow is a personal capital tracker for iPhone, iPad, Mac and Android. It records what you own
 and what it is worth over time, and lets you split expenses with other people in “Together”.
@@ -35,9 +37,11 @@ This policy explains exactly what the app does with that information.</p>
 <h2 id="collect">What we collect</h2>
 
 <div class="card">
-<p><strong>Your net worth: nothing.</strong> Accounts, balances, assets, transactions, bank
-statements and history never reach the developer. There are no usage statistics, no crash reports
-and no advertising identifiers.</p>
+<p><strong>Your net worth: nothing is stored.</strong> Accounts, balances, assets, transactions,
+bank statements and history are not uploaded to the developer and are not kept on any server. The
+one exception is the optional AI assistant, which sends the figures needed to answer a question
+for that single request — see <a href="#assistant">AI assistant</a>. There are no usage statistics,
+no crash reports and no advertising identifiers.</p>
 </div>
 
 <p>The app works without any sign-up. An account exists only if you sign in to “Together” —
@@ -89,13 +93,15 @@ stores what the members of a group need to see the same thing:</p>
       app version, language and the push notification token of each device you signed in on, so
       the group can notify you.</li>
   <li><strong>Invite links</strong> you create, until they expire or you reset them.</li>
+  <li><strong>Payment details</strong> you choose to add under “How to pay me” — see
+      <a href="#payment">below</a>.</li>
 </ul>
 
 <p><strong>Where.</strong> The server runs on DigitalOcean in London, United Kingdom. Its encrypted
 daily database backups are stored in Cloudflare R2. Nobody but the developer has access to either.</p>
 
-<p>The server never receives your net worth, your other accounts, your bank tokens or your bank
-statements. Group names, notes and push tokens are encrypted in the database. Shared expenses are
+<p>The server never stores your net worth, your other accounts, your bank tokens or your bank
+statements. Group names, notes, push tokens and payment details are encrypted in the database. Shared expenses are
 not end-to-end encrypted: the server can read titles and amounts, because it adds repeating
 expenses and checks that every split adds up.</p>
 
@@ -116,11 +122,116 @@ lasts 90 days, then the app asks you to sign in again; signing out ends it at on
 applied twice are deleted after 30 days. Daily database backups are kept for 30 days, so deleted
 data leaves the backups within that time.</p>
 
+<h2 id="payment">Payment details (“How to pay me”)</h2>
+
+<p>This is optional. In the “Together” tab you can add ways for other members to pay you back:
+an IBAN, a card number, a Revolut, PayPal or Monobank jar link, and — for an IBAN — the
+recipient’s name and tax number, which Ukrainian banks require for a transfer by details.
+You enter these yourself; nothing is read from your bank.</p>
+
+<ul>
+  <li><strong>Stored</strong> on the WorthFlow server, encrypted in the database.</li>
+  <li><strong>Who sees them:</strong> only the other members of the “Together” groups you are in.
+      They see them when they choose to pay you, so they can check whose details they are about
+      to use. Nobody outside your groups, and not other users of the app, can retrieve them.</li>
+  <li><strong>What the app does with them:</strong> it opens the payer’s own bank app or a
+      payment link, or copies the details. WorthFlow never moves money. Links are accepted only
+      for <code>revolut.me</code>, <code>send.monobank.ua</code> and <code>paypal.me</code>.</li>
+  <li><strong>Never</strong> sent to the AI assistant.</li>
+  <li><strong>Removing them:</strong> edit or delete any method in the app at any time; they are
+      also deleted with your “Together” account.</li>
+</ul>
+
+<h2 id="receipts">Receipt photos (premium)</h2>
+
+<p>Receipt scanning is available to accounts with premium and works only when you press it. You
+choose a photo of a receipt; the app shrinks it and sends it to the WorthFlow server, which
+forwards it to <strong>OpenAI</strong> to read the items, prices and total. The result comes back
+to your phone and you split it among the group yourself.</p>
+
+<ul>
+  <li><strong>What is sent:</strong> the photo of the receipt, and your account token so that the
+      server knows the request is yours. A receipt may show a shop name, items and the last
+      digits of a card; do not photograph anything you would not want read by a service.</li>
+  <li><strong>What WorthFlow keeps:</strong> nothing of the photo or of the recognised text. The
+      server does not save the image or the answer, on disk or in its logs. It records only that a
+      request happened — time, duration, size, model name, token counts and success — and a daily
+      cost counter for your account, to enforce a usage limit.</li>
+  <li><strong>What OpenAI keeps:</strong> see <a href="#openai">OpenAI as processor</a>.</li>
+  <li><strong>What ends up in a group:</strong> only what you confirm — one expense, and the list of
+      items as its note, which the group members see like any other note.</li>
+  <li><strong>To avoid it:</strong> don’t use receipt scanning. Nothing is sent otherwise.</li>
+</ul>
+
+<h2 id="assistant">AI assistant (premium)</h2>
+
+<p>The assistant is a chat about your own finances: spending, savings, goals, structure of your
+capital, balances in “Together”. It is available to accounts with premium and is used only when
+you open it. Before first use the app shows a consent screen that says what follows; you can
+decline.</p>
+
+<ul>
+  <li><strong>How it works.</strong> Your question goes to the WorthFlow server, which passes it to
+      an AI model at <strong>OpenAI</strong>. The model does not see your data directly: it asks the
+      app for figures (for example “spending in December”), the <strong>app looks them up on your
+      device</strong>, and sends only those results back with the next request. The server keeps
+      nothing between requests.</li>
+  <li><strong>What is sent</strong> for a question: the conversation so far, and the results the
+      model asked for — such as totals, shares, categories, goal progress, balances in your
+      “Together” groups, and, unless you turn it off, the names of accounts, payees and operation
+      descriptions that appear in those results.</li>
+  <li><strong>What is never sent:</strong> IBANs, card numbers, bank and exchange tokens and keys,
+      and other people’s notes.</li>
+  <li><strong>“Anonymize names”.</strong> A switch in the assistant replaces account names, payees
+      and descriptions with labels such as “Account 1” or “Payee 3” before anything leaves the
+      device. Amounts and categories are still sent, because they are what the answer is about.</li>
+  <li><strong>What WorthFlow keeps:</strong> no text of conversations and no results. The server
+      records only technical facts — time, duration, model, token counts, success — and a daily
+      cost counter for your account. <strong>Your chat history is stored only on your device</strong>
+      (and in your own iCloud, if iCloud Sync is on); you can delete a conversation or all of
+      them in the app.</li>
+  <li><strong>What OpenAI keeps:</strong> see <a href="#openai">OpenAI as processor</a>.</li>
+  <li><strong>What it is not.</strong> The assistant explains your numbers and scenarios. It does not
+      give investment advice and cannot change your data or move money.</li>
+  <li><strong>To avoid it:</strong> don’t open the assistant. Nothing is sent otherwise. Turning on
+      “Anonymize names” limits what is sent but does not make the data anonymous.</li>
+</ul>
+
+<h2 id="openai">OpenAI as processor</h2>
+
+<p>For receipt scanning and the assistant, <strong>OpenAI</strong> processes the data on behalf of
+the developer through its API. The app never contacts OpenAI directly: requests go through the
+WorthFlow server, which sends them with its own account at OpenAI, so OpenAI does not receive your
+name, email or sign-in identifier.</p>
+
+<ul>
+  <li><strong>Training.</strong> According to OpenAI, data sent through its API is not used to
+      train its models unless the customer opts in. We have not opted in.</li>
+  <li><strong>Retention.</strong> According to OpenAI, API inputs and outputs may be retained for
+      <strong>up to 30 days</strong> to provide the service and to detect abuse, and are then
+      removed unless the law requires otherwise. WorthFlow asks OpenAI not to store conversation
+      state, so this logging period is the only retention we know of. We have not enabled OpenAI’s
+      “zero data retention” option. In rare cases content flagged by OpenAI’s safety checks can be
+      kept longer for review.</li>
+  <li><strong>Who can see it at OpenAI.</strong> Per OpenAI, stored API data is accessible only to
+      authorised staff and to contractors bound by confidentiality, for abuse investigation and
+      legal compliance.</li>
+  <li><strong>Deleting it.</strong> We cannot delete data at OpenAI before the period ends. Deleting
+      your “Together” account does not shorten it.</li>
+</ul>
+
+<p>These are OpenAI’s own statements; they can change, and the authoritative text is on its pages:
+<a href="https://developers.openai.com/api/docs/guides/your-data">Data controls in the OpenAI
+platform</a> and <a href="https://openai.com/enterprise-privacy/">Enterprise privacy at
+OpenAI</a>. The provider can be replaced by another one in the future; if that happens, this
+page will name it before the app uses it.</p>
+
 <h2>Network connections the app makes</h2>
 
 <p>The app talks to a small, fixed set of services, and only for the purposes below.
-None of them receive your balances or your holdings. Apart from the WorthFlow server and Apple or
-Google sign-in, which you use only for “Together”, none of them receive anything that identifies you.</p>
+Only the AI assistant, through the WorthFlow server and OpenAI, ever receives figures from your
+accounts, and only the ones needed for a question you ask. Apart from the WorthFlow server and Apple
+or Google sign-in, which you use only for “Together”, none of them receive anything that identifies you.</p>
 
 <table>
 <tr><th>Service</th><th>Purpose</th><th>What is sent</th></tr>
@@ -128,6 +239,12 @@ Google sign-in, which you use only for “Together”, none of them receive anyt
   <td><code>worthflow.dev-industry.tech</code></td>
   <td>“Together” — shared expenses, only if you sign in</td>
   <td>Your groups and what you add to them; see <a href="#together">above</a></td>
+</tr>
+<tr>
+  <td>OpenAI (through the WorthFlow server, never directly)</td>
+  <td>Receipt scanning and the AI assistant, premium accounts only, only when you use them</td>
+  <td>A receipt photo, or your question and the figures the app looked up for it; see
+      <a href="#receipts">receipts</a> and <a href="#assistant">assistant</a></td>
 </tr>
 <tr>
   <td>Apple / Google sign-in</td>
@@ -211,7 +328,9 @@ told only whether authentication succeeded. Your biometric data is never availab
 <h2>Sharing and selling</h2>
 
 <p>Your data is never sold, rented, or used for advertising or profiling. What you add to a
-“Together” group is shared with the members of that group, and with nobody else.</p>
+“Together” group, including payment details, is shared with the members of that group, and with
+nobody else. Receipt photos and assistant requests are passed to OpenAI as described above,
+solely to answer your request.</p>
 
 <h2>Children</h2>
 
@@ -229,7 +348,7 @@ Account Storage. Backup files you exported yourself are deleted like any other f
 deletes your account, your devices and your sign-in from the server at once. Groups where nobody
 else has an account are deleted whole. In groups with other people, the expenses and debts stay,
 under your name, so their balances still add up. A group administrator can also delete a whole
-group for everyone. Deleting the app alone does not delete the account. To get a copy of what the
+group for everyone. Your payment details are deleted with the account. Deleting the app alone does not delete the account. To get a copy of what the
 server holds about you, or to have your account deleted without the app, see
 <a href="delete-account.html">Delete your “Together” account</a> or write to the address below.</p>
 
