@@ -28,7 +28,7 @@
 is involved only if you use “Together” to share expenses, and — for premium accounts — if you
 choose to scan a receipt or ask the AI assistant, which send data to an AI provider for that one
 request.</p>
-<p class="meta">Last updated: 17 December 2026</p>
+<p class="meta">Last updated: 27 December 2026</p>
 
 <p>WorthFlow is a personal capital tracker for iPhone, iPad, Mac and Android. It records what you own
 and what it is worth over time, and lets you split expenses with other people in “Together”.
@@ -39,8 +39,8 @@ This policy explains exactly what the app does with that information.</p>
 <div class="card">
 <p><strong>Your net worth: nothing is stored.</strong> Accounts, balances, assets, transactions,
 bank statements and history are not uploaded to the developer and are not kept on any server. The
-one exception is the optional AI assistant, which sends the figures needed to answer a question
-for that single request — see <a href="#assistant">AI assistant</a>. There are no usage statistics,
+one exception is the optional AI assistant, which sends the figures needed to answer a question,
+and any file you attach to it, for that single request — see <a href="#assistant">AI assistant</a>. There are no usage statistics,
 no crash reports and no advertising identifiers.</p>
 </div>
 
@@ -180,11 +180,14 @@ decline.</p>
       model asked for — such as totals, shares, categories, goal progress, balances in your
       “Together” groups, and, unless you turn it off, the names of accounts, payees and operation
       descriptions that appear in those results.</li>
-  <li><strong>What is never sent:</strong> IBANs, card numbers, bank and exchange tokens and keys,
-      and other people’s notes.</li>
+  <li><strong>What the app never adds to a request:</strong> IBANs, card numbers, bank and exchange
+      tokens and keys, and other people’s notes. This covers what the app looks up itself, not what
+      you type, say or attach — see <a href="#voice">voice questions</a> and
+      <a href="#attachments">attachments</a>.</li>
   <li><strong>“Anonymize names”.</strong> A switch in the assistant replaces account names, payees
       and descriptions with labels such as “Account 1” or “Payee 3” before anything leaves the
-      device. Amounts and categories are still sent, because they are what the answer is about.</li>
+      device. Amounts and categories are still sent, because they are what the answer is about. The
+      switch does not apply to voice recordings and attachments.</li>
   <li><strong>What WorthFlow keeps:</strong> no text of conversations and no results. The server
       records only technical facts — time, duration, model, token counts, success — and a daily
       cost counter for your account. <strong>Your chat history is stored only on your device</strong>
@@ -209,12 +212,52 @@ decline.</p>
       “Anonymize names” limits what is sent but does not make the data anonymous.</li>
 </ul>
 
+<h3 id="voice">Voice questions</h3>
+
+<p>You can speak a question instead of typing it. The microphone is used only while you record, and
+only after you allow it in the system prompt.</p>
+
+<ul>
+  <li><strong>What is sent:</strong> the recording, up to two minutes long, goes to the WorthFlow
+      server, which forwards it to <strong>OpenAI</strong> to turn it into text. The interface
+      language is sent with it, along with the currency codes and tickers in your portfolio, so that
+      they are spelled correctly. Account names are not added.</li>
+  <li><strong>What happens next:</strong> the text appears in the input field. You can correct or
+      delete it; it is sent to the assistant as a question only when you press Send.</li>
+  <li><strong>What WorthFlow keeps:</strong> neither the recording nor the text. The app deletes the
+      recording from your device once it has been read for sending, or if you cancel. The server
+      records only technical facts, such as the size and length of the recording.</li>
+  <li><strong>What OpenAI keeps:</strong> see <a href="#openai">OpenAI as processor</a>.</li>
+  <li><strong>To avoid it:</strong> type your questions, or turn off microphone access for
+      WorthFlow in the system settings.</li>
+</ul>
+
+<h3 id="attachments">Photos and files you attach</h3>
+
+<p>You can add photos, a PDF or a table (CSV or XLSX) to a question.</p>
+
+<ul>
+  <li><strong>What is sent:</strong> the attachment and its name go through the WorthFlow server to
+      <strong>OpenAI</strong> with that one question, not with later ones. Photos are made smaller
+      and lose their hidden data, such as the place they were taken. A PDF is sent whole. A table is
+      read on your device and sent as text, cut if it is long.</li>
+  <li><strong>Nothing in it is hidden.</strong> “Anonymize names” does not change attachments. A bank
+      statement may contain your name, IBAN, card number and other people’s details; attach only
+      what you are willing to have read by the service.</li>
+  <li><strong>What WorthFlow keeps:</strong> the server does not save attachments, on disk or in its
+      logs; it records only their number, type and size. The chat history on your device (and in
+      your own iCloud, if iCloud Sync is on) keeps the file name and, for photos and PDFs, a small
+      preview. Deleting the conversation deletes them.</li>
+  <li><strong>What OpenAI keeps:</strong> see <a href="#openai">OpenAI as processor</a>.</li>
+  <li><strong>To avoid it:</strong> don’t attach files. Nothing is sent otherwise.</li>
+</ul>
+
 <h2 id="openai">OpenAI as processor</h2>
 
-<p>For receipt scanning and the assistant, <strong>OpenAI</strong> processes the data on behalf of
+<p>For receipt scanning and the assistant, including voice questions and attachments, <strong>OpenAI</strong> processes the data on behalf of
 the developer through its API. The app never contacts OpenAI directly: requests go through the
-WorthFlow server, which sends them with its own account at OpenAI, so OpenAI does not receive your
-name, email or sign-in identifier.</p>
+WorthFlow server, which sends them with its own account at OpenAI and does not add your name, email or sign-in
+identifier. OpenAI receives such details only if they are in what you write, say or attach.</p>
 
 <ul>
   <li><strong>Training.</strong> According to OpenAI, data sent through its API is not used to
@@ -242,7 +285,7 @@ page will name it before the app uses it.</p>
 
 <p>The app talks to a small, fixed set of services, and only for the purposes below.
 Only the AI assistant, through the WorthFlow server and OpenAI, ever receives figures from your
-accounts, and only the ones needed for a question you ask. Apart from the WorthFlow server and Apple
+accounts: the ones needed for a question you ask, and whatever is in a file you attach. Apart from the WorthFlow server and Apple
 or Google sign-in, which you use only for “Together”, none of them receive anything that identifies you.</p>
 
 <table>
@@ -255,7 +298,8 @@ or Google sign-in, which you use only for “Together”, none of them receive a
 <tr>
   <td>OpenAI (through the WorthFlow server, never directly)</td>
   <td>Receipt scanning and the AI assistant, premium accounts only, only when you use them</td>
-  <td>A receipt photo, or your question and the figures the app looked up for it; see
+  <td>A receipt photo, or your question (typed or recorded), what you attached to it and the
+      figures the app looked up for it; see
       <a href="#receipts">receipts</a> and <a href="#assistant">assistant</a>; the assistant’s web searches are run by OpenAI</td>
 </tr>
 <tr>
@@ -341,7 +385,7 @@ told only whether authentication succeeded. Your biometric data is never availab
 
 <p>Your data is never sold, rented, or used for advertising or profiling. What you add to a
 “Together” group, including payment details, is shared with the members of that group, and with
-nobody else. Receipt photos and assistant requests are passed to OpenAI as described above,
+nobody else. Receipt photos and assistant requests, including voice recordings and attachments, are passed to OpenAI as described above,
 solely to answer your request.</p>
 
 <h2>Children</h2>
